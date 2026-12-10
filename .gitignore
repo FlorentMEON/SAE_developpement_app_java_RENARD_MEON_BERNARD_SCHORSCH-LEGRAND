@@ -44,3 +44,5 @@ build/
 mvnw
 mvnw.cmd
 pom.xml
+com.example.sae_java
+module-info.java
