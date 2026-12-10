@@ -17,9 +17,16 @@ public class VueClasse extends Pane implements Observateur {
         // On reset l'affichage
         getChildren().clear();
 
+        // Pour éviter que les classes se superposent
+        int decallage = 160;
+
         // On récupère les classes du modèle
-        for (Membre m : diag.getMembre()) {
-            AffichageBoite a = new AffichageBoite(m);
+        for (Boite b : diag.getBoites()) {
+            AfficherClasse a = new AfficherClasse(b);
+
+            // On décale les classes
+            a.setLayoutX(a.getLayoutX() + decallage);
+            decallage += decallage;
 
             // On ajoute la boite à la vue
             getChildren().add(a);
