@@ -6,14 +6,23 @@ import java.util.List;
 
 public class Analyse {
 
-    //recupere les informations de base
+    /**
+     * recupere les informations générales de la classe.
+     *
+     * @param c classe à analyser
+     * @return nom, package et modificateurs de la classe
+     */
     public String afficherInformations(Class<?> c) {
         return "Nom : " + c.getName()
                 + "\nPackage : " + c.getPackageName()
                 + "\nModificateurs : " + Modifier.toString(c.getModifiers());
     }
-
-    //recupere les classe mère
+    /**
+     * recupere la classe mère de la classe analysée.
+     *
+     * @param c classe à analyser
+     * @return nom de la classe mère ou un message si elle n'existe pas
+     */
     public String afficherClasseMere(Class<?> c) {
         Class<?> classeMere = c.getSuperclass();
 
@@ -23,8 +32,12 @@ public class Analyse {
 
         return classeMere.getName();
     }
-
-    //recupere les interfaces
+    /**
+     * recupere les interfaces directement implémentées par la classe.
+     *
+     * @param c classe à analyser
+     * @return liste des noms des interfaces
+     */
     public List<String> afficherInterfaces(Class<?> c) {
         List<String> interfaces = new ArrayList<>();
 
@@ -35,7 +48,12 @@ public class Analyse {
         return interfaces;
     }
 
-    //recupere les attributs publics et hérité
+    /**
+     * recupere les attributs publics de la classe et ceux hérités.
+     *
+     * @param c classe à analyser
+     * @return liste des attributs publics
+     */
     public List<String> afficherAttributsPublics(Class<?> c) {
         List<String> attributs = new ArrayList<>();
 
@@ -45,8 +63,12 @@ public class Analyse {
 
         return attributs;
     }
-
-    //recupere les attributs déclarés
+    /**
+     * recupere tous les attributs déclarés directement dans la classe.
+     *
+     * @param c classe à analyser
+     * @return liste des attributs déclarés
+     */
     public List<String> afficherAttributsDeclares(Class<?> c) {
         List<String> attributs = new ArrayList<>();
 
@@ -56,8 +78,12 @@ public class Analyse {
 
         return attributs;
     }
-
-    //recupere les constructeurs
+    /**
+     * recupere tous les constructeurs déclarés dans la classe.
+     *
+     * @param c classe à analyser
+     * @return liste des constructeurs
+     */
     public List<String> afficherConstructeurs(Class<?> c) {
         List<String> constructeurs = new ArrayList<>();
 
@@ -68,7 +94,12 @@ public class Analyse {
         return constructeurs;
     }
 
-    //recupere les méthodes publiques et hérité
+    /**
+     * recupere les méthodes publiques de la classe et celles héritées.
+     *
+     * @param c classe à analyser
+     * @return liste des méthodes publiques
+     */
     public List<String> afficherMethodesPubliques(Class<?> c) {
         List<String> methodes = new ArrayList<>();
 
@@ -79,7 +110,12 @@ public class Analyse {
         return methodes;
     }
 
-    //recupere les méthodes déclarées
+    /**
+     * recupere toutes les méthodes déclarées directement dans la classe.
+     *
+     * @param c classe à analyser
+     * @return liste des méthodes déclarées
+     */
     public List<String> afficherMethodesDeclarees(Class<?> c) {
         List<String> methodes = new ArrayList<>();
 
@@ -89,8 +125,12 @@ public class Analyse {
 
         return methodes;
     }
-
-    //recupere les classes internes
+    /**
+     * recupere les classes internes déclarées dans la classe.
+     *
+     * @param c classe à analyser
+     * @return liste des noms des classes internes
+     */
     public List<String> afficherClassesInternes(Class<?> c) {
         List<String> classes = new ArrayList<>();
 
