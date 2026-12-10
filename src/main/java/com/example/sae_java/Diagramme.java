@@ -18,6 +18,7 @@ public class Diagramme{
     
     public Diagramme(){
         this.boites = new ArrayList<Boite>();
+        this.relations = new ArrayList<Relation>();
     }
     
     public void addBoite(Boite b){

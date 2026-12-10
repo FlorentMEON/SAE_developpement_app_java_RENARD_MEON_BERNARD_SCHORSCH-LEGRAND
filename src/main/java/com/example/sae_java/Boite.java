@@ -5,11 +5,16 @@ import java.util.ArrayList;
 /**
 Classe représentant les différentes boites pouvant apparaître dans le diagramme
  */
-public abstract class Boite{
+public class Boite{
     /**
     nom de la boite
      */
     private String nom;
+    
+    /**
+     * type de la boite
+     */
+    private TypeBoite typeBoite;
     
     /**
      liste des méthodes d'une boite
@@ -21,9 +26,11 @@ public abstract class Boite{
      */
     private ArrayList<Attribut> attributs;
     
-    public Boite(String nom){
+    public Boite(String nom, TypeBoite typeBoite){
         this.nom = nom;
+        this.typeBoite = typeBoite;
         this.methodes = new ArrayList<Methode>();
+        this.attributs = new ArrayList<Attribut>();
     }
     
     public String getNom(){
@@ -44,5 +51,9 @@ public abstract class Boite{
     
     public void addAttributs(Attribut a){
         this.attributs.add(a);
+    }
+    
+    public TypeBoite getTypeBoite(){
+        return typeBoite;
     }
 }
