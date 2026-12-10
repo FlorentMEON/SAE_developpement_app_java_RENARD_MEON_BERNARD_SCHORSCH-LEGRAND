@@ -1,5 +1,5 @@
 SAE Java \
 Meon Florant \
 Renard Camile \
-Maxime \
+SCHORSCH-LEGRAND Maxime \
 Bernard Aaron
