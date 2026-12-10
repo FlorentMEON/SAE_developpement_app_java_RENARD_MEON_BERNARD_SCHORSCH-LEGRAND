@@ -11,8 +11,11 @@ public class AfficherClasse extends VBox {
     private final VBox methodes = creerCase();
 
 
-
-
+    /**
+     *constructeur
+     * prend une boite et cree une vbox pour pouvoir l'afficher plus tard
+     * @param b
+     */
     public AfficherClasse(Boite b) {
         VBox titre = creerCase();
         titre.setAlignment(Pos.CENTER);
@@ -33,6 +36,12 @@ public class AfficherClasse extends VBox {
         setMinWidth(150);
     }
 
+    /**
+     * Génère des rectangles
+     * @return
+     */
+
+
     private VBox creerCase() {
         VBox rec = new VBox(2);
         rec.setPadding(new Insets(5));
@@ -40,16 +49,16 @@ public class AfficherClasse extends VBox {
         rec.setStyle("-fx-border-color: black; -fx-border-width: 0 0 1 0;");
         return rec;
     }
-    public void ajouterAttribut(Object a) {
-        attributs.getChildren().add(new Label(a.toString()));
+    public void ajouterAttribut(Attribut a) {
+        attributs.getChildren().add(new Label(a.getNom()));
     }
 
     public void supprimerAttribut(int index) {
         attributs.getChildren().remove(index);
     }
 
-    public void ajouterMethode(Object m) {
-        methodes.getChildren().add(new Label(m.toString()));
+    public void ajouterMethode(Methode m) {
+        methodes.getChildren().add(new Label(m.getNom()));
     }
 
     public void supprimerMethode(int index) {
