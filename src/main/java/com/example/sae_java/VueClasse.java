@@ -6,7 +6,7 @@ import javafx.scene.layout.VBox;
 /**
  * Classe VueClasse qui permet d'afficher les classes du modèle
  */
-public class VueClasse extends Pane {
+public class VueClasse extends Pane implements Observateur {
 
     /**
      * Methode actualiser pour faire apparaitre les classes
