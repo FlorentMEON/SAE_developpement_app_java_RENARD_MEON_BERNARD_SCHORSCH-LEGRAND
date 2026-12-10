@@ -1,3 +1,5 @@
+package com.example.sae_java;
+
 public enum Visibilite {
     PUBLIC("+"),
     PRIVATE("-"),
