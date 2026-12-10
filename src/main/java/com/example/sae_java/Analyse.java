@@ -103,9 +103,9 @@ public class Analyse {
     public List<String> afficherMethodesPubliques(Class<?> c) {
         List<String> methodes = new ArrayList<>();
 
-        for (Method m : c.getMethods()) {
+        for (Method m : c.getMethods()) {if (m.getDeclaringClass() != Object.class) {
             methodes.add(m.toString());
-        }
+        }}
 
         return methodes;
     }
@@ -125,20 +125,4 @@ public class Analyse {
 
         return methodes;
     }
-    /**
-     * recupere les classes internes déclarées dans la classe.
-     *
-     * @param c classe à analyser
-     * @return liste des noms des classes internes
-     */
-    public List<String> afficherClassesInternes(Class<?> c) {
-        List<String> classes = new ArrayList<>();
-
-        for (Class<?> cl : c.getDeclaredClasses()) {
-            classes.add(cl.getName());
-        }
-
-        return classes;
-    }
-
 }
