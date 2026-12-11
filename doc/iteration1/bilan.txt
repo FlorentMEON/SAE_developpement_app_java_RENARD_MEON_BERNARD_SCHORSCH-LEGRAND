@@ -1,0 +1,19 @@
+RENARD Camile
+MEON Florent
+BERNARD Aaron
+SCHORSCH-LEGRAND Maxime 	
+
+
+Nous avons séparé les fonctionnalités.
+
+Camille a géré le modèle pour représenter nos données et utiliser le patron observateur/observer et le diagramme de classe.
+Maxime a géré notre analyseur qui sert à importer un fichier, graphe de scène, diagramme de séquence et les tests.
+Florent a géré l'affichage d'un objet de type boîte en VBox et le développement d'enum.
+Aaron a géré l'affichage de ces VBox dans un affichage global ainsi que la liaison au modèle grâce au patron observateur/observer ainsi que le test de l'affichage et une partie de la gestion du groupe.
+
+Actuellement, selon ce qui a été implémenté, la classe diagramme n'a pas de bug.
+
+Pour tester le visuel, il faut lancer LauncherTestVue qui lui va lancer TestVue.
+Nous avons remarqué que VueClasse a des superpositions, mais avons dit que nous réglerions ça avec l'ajout des coordonnées pour le déplacement des classes.
+Dans AfficherClasse, nous avons remarqué l'oubli de la gestion des static qui sera réglé au plus vite.
+Pour l'instant, l'analyseur n'est pas lié au reste du projet, mais ce sera fait pour les prochaines itérations.
