@@ -32,6 +32,19 @@ public class TestVue extends Application {
         touite.addMethodes(m1);
         touite.addMethodes(m2);
 
+        // Pour voir que tous les types de classe apparaissent
+        Boite boite = new Boite("Interface", TypeBoite.INTERFACE);
+        Boite boite2 = new Boite("Enum", TypeBoite.ENUM);
+        Boite boite3 = new Boite("Classe", TypeBoite.CLASS);
+        Boite boite4 = new Boite("Exception", TypeBoite.EXCEPTION);
+        Boite boite5 = new Boite("Record", TypeBoite.RECORD);
+
+        diag.addBoite(boite);
+        diag.addBoite(boite2);
+        diag.addBoite(boite3);
+        diag.addBoite(boite4);
+        diag.addBoite(boite5);
+
         // ajout au diagramme
         diag.addBoite(personne);
         diag.addBoite(touite);
