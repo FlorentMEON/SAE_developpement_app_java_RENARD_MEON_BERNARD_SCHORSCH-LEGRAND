@@ -1,5 +1,0 @@
-base : border Pane
-top : hbox
-left : vbox
-centre : pane
-et les classes afficher sont des vbox
