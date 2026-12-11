@@ -49,21 +49,6 @@ public class Analyse {
     }
 
     /**
-     * recupere les attributs publics de la classe et ceux hérités.
-     *
-     * @param c classe à analyser
-     * @return liste des attributs publics
-     */
-    public List<String> afficherAttributsPublics(Class<?> c) {
-        List<String> attributs = new ArrayList<>();
-
-        for (Field f : c.getFields()) {
-            attributs.add(f.toString());
-        }
-
-        return attributs;
-    }
-    /**
      * recupere tous les attributs déclarés directement dans la classe.
      *
      * @param c classe à analyser

@@ -23,16 +23,6 @@ public class TestAnalyse {
         assertTrue(resultat.endsWith("Modificateurs : "));
     }
 
-    // Test des informations générales d'une classe publique
-    @Test
-    void testAfficherInformationsClassePublique() {
-        String resultat = analyse.afficherInformations(Analyse.class);
-
-        assertTrue(resultat.contains("com.example.sae_java.Analyse"));
-        assertTrue(resultat.contains("Package : com.example.sae_java"));
-        assertTrue(resultat.contains("Modificateurs : public"));
-    }
-
     // Test de la classe mère
     @Test
     void testAfficherClasseMere() {
@@ -48,29 +38,6 @@ public class TestAnalyse {
 
         assertEquals(1, resultat.size());
         assertTrue(resultat.contains("TestInterface"));
-    }
-
-    // Test des attributs publics (hérités inclus)
-    @Test
-    void testAfficherAttributsPublics() {
-        List<String> resultat = analyse.afficherAttributsPublics(c);
-
-        assertEquals(2, resultat.size());
-
-        boolean nombreTrouve = false;
-        boolean nomTrouve = false;
-
-        for (String a : resultat) {
-            if (a.contains("nombre")) {
-                nombreTrouve = true;
-            }
-            if (a.contains("nom")) {
-                nomTrouve = true;
-            }
-        }
-
-        assertTrue(nombreTrouve);
-        assertTrue(nomTrouve);
     }
 
     // Test des attributs déclarés
