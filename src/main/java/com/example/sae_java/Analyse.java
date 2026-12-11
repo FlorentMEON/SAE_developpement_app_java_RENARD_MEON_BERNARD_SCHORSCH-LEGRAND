@@ -95,22 +95,6 @@ public class Analyse {
     }
 
     /**
-     * recupere les méthodes publiques de la classe et celles héritées.
-     *
-     * @param c classe à analyser
-     * @return liste des méthodes publiques
-     */
-    public List<String> afficherMethodesPubliques(Class<?> c) {
-        List<String> methodes = new ArrayList<>();
-
-        for (Method m : c.getMethods()) {if (m.getDeclaringClass() != Object.class) {
-            methodes.add(m.toString());
-        }}
-
-        return methodes;
-    }
-
-    /**
      * recupere toutes les méthodes déclarées directement dans la classe.
      *
      * @param c classe à analyser
