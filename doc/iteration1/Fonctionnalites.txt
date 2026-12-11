@@ -1,0 +1,8 @@
+nous avons séparer les fonctionnalité 
+
+Camile a gérer le modèle pour representer nos donnes et utiliser le observateur/observer
+Maxime a gérer notre analyseur qui sert a importer un fichier
+Florent a gérer l'affichage d'un objet de type boite en vbox
+Aaron a gérer l'affichage de c'est vbox dans un affichage global ainsi que la liaison au modèle grace au patron observateur/observer
+
+donc pendant que Maxime avance sur le uc importer un diagrame le reste du groupe avance sur le uc éditer le diagramme 
