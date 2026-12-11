@@ -25,10 +25,12 @@ public class Diagramme {
 
     public void addBoite(Boite b) {
         this.boites.add(b);
+        this.notifierObservateurs();
     }
 
     public void addRelation(Relation r) {
         this.relations.add(r);
+        this.notifierObservateurs();
     }
 
     /**
