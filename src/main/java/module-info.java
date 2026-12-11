@@ -1,6 +1,7 @@
 module com.example.sae_java {
     requires javafx.controls;
     requires javafx.fxml;
+    requires jdk.jshell;
 
 
     opens com.example.sae_java to javafx.fxml;
