@@ -36,6 +36,11 @@ public class Methode extends Membre{
     
     @Override
     public String toString(){
+        String listParam = getListParam();
+        return this.getVisibilite().getSymbole() + " " + this.getNom() + "(" + listParam + ") : " + this.getTypeRetour();
+    }
+    
+    protected String getListParam(){
         String listParam = "";
         int n = this.parametres.size();
         if (n != 0){
@@ -47,7 +52,6 @@ public class Methode extends Membre{
             }
         }
         
-        return this.getVisibilite().getSymbole() + " " + this.getNom() + "(" + listParam + ") : " + this.getTypeRetour();
-        
+        return listParam;
     }
 }
