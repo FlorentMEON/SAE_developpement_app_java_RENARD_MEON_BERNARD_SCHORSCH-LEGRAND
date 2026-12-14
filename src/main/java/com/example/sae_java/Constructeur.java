@@ -2,7 +2,7 @@ package com.example.sae_java;
 
 public class Constructeur extends Methode{
     public Constructeur(String nom, Visibilite visibilite){
-        super(nom, visibilite, false, "void");
+        super(nom, visibilite, false, "void", false);
     }
     
     @Override

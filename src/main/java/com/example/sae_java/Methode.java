@@ -16,10 +16,16 @@ public class Methode extends Membre{
      */
     private String TypeRetour;
     
-    public Methode(String nom, Visibilite visibilite, Boolean isStatic, String typeRetour){
+    /**
+     * Défini si la méthode est abstraite
+     */
+    private boolean isAbstract;
+    
+    public Methode(String nom, Visibilite visibilite, Boolean isStatic, String typeRetour, boolean isAbstract){
         super(nom, visibilite, isStatic);
         this.parametres = new ArrayList<Parametre>();
         this.TypeRetour = typeRetour;
+        this.isAbstract = isAbstract;
     }
     
     public ArrayList<Parametre> getParametres(){
@@ -32,6 +38,10 @@ public class Methode extends Membre{
     
     public void addParametre(Parametre p){
         this.parametres.add(p);
+    }
+    
+    public boolean isAbstract(){
+        return isAbstract;
     }
     
     @Override

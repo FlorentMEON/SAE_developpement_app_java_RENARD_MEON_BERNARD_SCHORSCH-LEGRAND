@@ -12,9 +12,14 @@ public class Boite{
     private String nom;
     
     /**
-     * type de la boite
+     * Type de la boite
      */
     private TypeBoite typeBoite;
+    
+    /**
+     * Défini si la boite est abstraite
+     */
+    private boolean isAbstract;
     
     /**
      liste des méthodes d'une boite
@@ -26,9 +31,10 @@ public class Boite{
      */
     private ArrayList<Attribut> attributs;
     
-    public Boite(String nom, TypeBoite typeBoite){
+    public Boite(String nom, TypeBoite typeBoite, boolean isAbstract){
         this.nom = nom;
         this.typeBoite = typeBoite;
+        this.isAbstract = isAbstract;
         this.methodes = new ArrayList<Methode>();
         this.attributs = new ArrayList<Attribut>();
     }
@@ -55,5 +61,9 @@ public class Boite{
     
     public TypeBoite getTypeBoite(){
         return typeBoite;
+    }
+    
+    public boolean isAbstract(){
+        return isAbstract;
     }
 }
