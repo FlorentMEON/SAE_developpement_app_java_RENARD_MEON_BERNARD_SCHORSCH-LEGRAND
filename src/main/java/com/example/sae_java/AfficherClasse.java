@@ -4,7 +4,11 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontPosture;
 import javafx.stage.Stage;
+
+import static com.example.sae_java.Visibilite.PRIVATE;
 
 public class AfficherClasse extends VBox {
     public Boite b;
@@ -25,13 +29,23 @@ public class AfficherClasse extends VBox {
         titre.getChildren().add(new Label(b.getNom()));
 
         for (Attribut a : b.getAttributs()) {
-            String texte = a.getVisibilite().getSymbole() + " " + a.getNom();
-            attributs.getChildren().add(new Label(texte));
+            Label label = new Label(a.toString());
+
+            if (a.isStatic()) {
+                label.setStyle("-fx-underline: true;");
+            }
+
+            attributs.getChildren().add(label);
         }
 
         for (Methode m : b.getMethodes()) {
-            String texte = m.getVisibilite().getSymbole() + " " + m.getNom() + "()";
-            methodes.getChildren().add(new Label(texte));
+            Label label = new Label(m.toString());
+
+            if (m.isAbstract()) {
+                label.setFont(Font.font("Verdana", FontPosture.ITALIC, 11));
+            }
+
+            attributs.getChildren().add(label);
         }
 
         getChildren().addAll(titre, attributs, methodes);
