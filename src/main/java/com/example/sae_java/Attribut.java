@@ -14,4 +14,9 @@ public class Attribut extends Membre{
     public String getTypeAttribut(){
         return typeAttribut;
     }
+    
+    @Override
+    public String toString(){
+        return this.getVisibilite().getSymbole() + " " + this.getNom() + " : " + this.getTypeAttribut();
+    }
 }

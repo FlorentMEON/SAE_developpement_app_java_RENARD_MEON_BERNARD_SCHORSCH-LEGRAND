@@ -33,4 +33,6 @@ public abstract class Membre{
     public boolean isStatic(){
         return isStatic;
     }
+    
+    public abstract String toString();
 }
