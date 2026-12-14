@@ -1,19 +1,18 @@
 package com.example.sae_java;
 
+import javafx.geometry.Bounds;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontPosture;
-import javafx.stage.Stage;
-
-import static com.example.sae_java.Visibilite.PRIVATE;
 
 public class AfficherClasse extends VBox {
     public Boite b;
     private final VBox attributs = creerCase();
     private final VBox methodes = creerCase();
+
 
 
     /**
@@ -81,5 +80,27 @@ public class AfficherClasse extends VBox {
 
     public void supprimerMethode(int index) {
         methodes.getChildren().remove(index);
+    }
+    public double getHauteur() {
+
+        Bounds a = attributs.getBoundsInParent();
+        Bounds m = methodes.getBoundsInParent();
+        if (a.getHeight() < m.getHeight()) {
+            return m.getHeight();
+        }else
+        {
+            return a.getHeight();
+        }
+    }
+    public double getLongueur() {
+
+        Bounds a = attributs.getBoundsInParent();
+        Bounds m = methodes.getBoundsInParent();
+        if (a.getWidth() < m.getWidth()) {
+            return m.getWidth();
+        }else
+        {
+            return a.getWidth();
+        }
     }
 }
