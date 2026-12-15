@@ -9,7 +9,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-// Pour pouvoir lancer le test exécuter le fichier LaucherTestVue
+// Pour pouvoir lancer le test exécuter le fichier LaucherTestExporter
 public class TestExporter extends Application {
     @Override
     public void start(Stage stage) {
