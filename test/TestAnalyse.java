@@ -1,5 +1,4 @@
-
-import com.example.sae_java.Analyse;
+import com.example.sae_java.*;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -12,110 +11,166 @@ public class TestAnalyse {
 
     Class<?> c = Exemple.class;
 
-    // Test des informations générales
-    @Test
-    void testAfficherInformations() {
-        String resultat = analyse.afficherInformations(c);
-
-        assertNotNull(resultat);
-        assertTrue(resultat.contains("Nom : Exemple"));
-        assertTrue(resultat.contains("Package : \n"));
-        assertTrue(resultat.endsWith("Modificateurs : "));
+    // Recherche un attribut par son nom dans une liste
+    private Attribut trouverAttribut(List<Attribut> attributs, String nom) {
+        for (Attribut a : attributs) {
+            if (a.getNom().equals(nom)) {
+                return a;
+            }
+        }
+        return null;
     }
 
-    // Test de la classe mère
-    @Test
-    void testAfficherClasseMere() {
-        String resultat = analyse.afficherClasseMere(c);
-
-        assertEquals("Parent", resultat);
+    // Recherche une méthode par son nom dans une liste
+    private Methode trouverMethode(List<Methode> methodes, String nom) {
+        for (Methode m : methodes) {
+            if (m.getNom().equals(nom)) {
+                return m;
+            }
+        }
+        return null;
     }
 
-    // Test des interfaces
-    @Test
-    void testAfficherInterfaces() {
-        List<String> resultat = analyse.afficherInterfaces(c);
 
-        assertEquals(1, resultat.size());
-        assertTrue(resultat.contains("TestInterface"));
-    }
-
-    // Test des attributs déclarés
+    // Test du nombre et des noms des attributs
     @Test
-    void testAfficherAttributsDeclares() {
-        List<String> resultat = analyse.afficherAttributsDeclares(c);
+    void testRecupererAttributsDeclares() {
+        List<Attribut> resultat = analyse.recupererAttributsDeclares(c);
 
         assertEquals(3, resultat.size());
 
-        boolean nombreTrouve = false;
-        boolean texteTrouve = false;
-        boolean actifTrouve = false;
-
-        for (String a : resultat) {
-            if (a.contains("nombre")) {
-                nombreTrouve = true;
-            }
-            if (a.contains("texte")) {
-                texteTrouve = true;
-            }
-            if (a.contains("actif")) {
-                actifTrouve = true;
-            }
-        }
-
-        assertTrue(nombreTrouve);
-        assertTrue(texteTrouve);
-        assertTrue(actifTrouve);
+        assertNotNull(trouverAttribut(resultat, "nombre"));
+        assertNotNull(trouverAttribut(resultat, "texte"));
+        assertNotNull(trouverAttribut(resultat, "actif"));
     }
 
-    // Test des constructeurs
+    // Test des types des attributs
     @Test
-    void testAfficherConstructeurs() {
-        List<String> resultat = analyse.afficherConstructeurs(c);
+    void testRecupererAttributsDeclaresTypes() {
+        List<Attribut> resultat = analyse.recupererAttributsDeclares(c);
 
-        assertEquals(2, resultat.size());
-
-        boolean constructeurVide = false;
-        boolean constructeurTexte = false;
-
-        for (String co : resultat) {
-            if (co.contains("Exemple()")) {
-                constructeurVide = true;
-            }
-            if (co.contains("java.lang.String")) {
-                constructeurTexte = true;
-            }
-        }
-
-        assertTrue(constructeurVide);
-        assertTrue(constructeurTexte);
+        assertEquals("int", trouverAttribut(resultat, "nombre").getTypeAttribut());
+        assertEquals("java.lang.String", trouverAttribut(resultat, "texte").getTypeAttribut());
+        assertEquals("boolean", trouverAttribut(resultat, "actif").getTypeAttribut());
     }
 
-    // Test des méthodes déclarées
+    // Test des visibilités des attributs
     @Test
-    void testAfficherMethodesDeclarees() {
-        List<String> resultat = analyse.afficherMethodesDeclarees(c);
+    void testRecupererAttributsDeclaresVisibilites() {
+        List<Attribut> resultat = analyse.recupererAttributsDeclares(c);
+
+        assertEquals(Visibilite.PUBLIC, trouverAttribut(resultat, "nombre").getVisibilite());
+        assertEquals(Visibilite.PRIVATE, trouverAttribut(resultat, "texte").getVisibilite());
+        assertEquals(Visibilite.PROTECTED, trouverAttribut(resultat, "actif").getVisibilite());
+    }
+
+
+
+
+    // Test du nombre et des noms des méthodes
+    @Test
+    void testRecupererMethodesDeclarees() {
+        List<Methode> resultat = analyse.recupererMethodesDeclarees(c);
 
         assertEquals(3, resultat.size());
 
-        boolean afficherTrouve = false;
-        boolean calculerTrouve = false;
-        boolean methodePriveeTrouvee = false;
+        assertNotNull(trouverMethode(resultat, "afficher"));
+        assertNotNull(trouverMethode(resultat, "calculer"));
+        assertNotNull(trouverMethode(resultat, "methodePrivee"));
+    }
 
-        for (String m : resultat) {
-            if (m.contains("afficher")) {
-                afficherTrouve = true;
-            }
-            if (m.contains("calculer")) {
-                calculerTrouve = true;
-            }
-            if (m.contains("methodePrivee")) {
-                methodePriveeTrouvee = true;
+    // Test des visibilités et du type de retour des méthodes
+    @Test
+    void testRecupererMethodesDeclareesDetails() {
+        List<Methode> resultat = analyse.recupererMethodesDeclarees(c);
+
+        assertEquals(Visibilite.PUBLIC, trouverMethode(resultat, "afficher").getVisibilite());
+        assertEquals(Visibilite.PUBLIC, trouverMethode(resultat, "calculer").getVisibilite());
+        assertEquals(Visibilite.PRIVATE, trouverMethode(resultat, "methodePrivee").getVisibilite());
+
+        for (Methode m : resultat) {
+            assertEquals("void", m.getTypeRetour());
+            assertTrue(m.getParametres().isEmpty());
+        }
+    }
+
+
+    // Test de la boite créée pour une classe
+    @Test
+    void testCreerBoiteClasse() {
+        Boite boite = analyse.creerBoite(c);
+
+        assertEquals("Exemple", boite.getNom());
+        assertEquals(TypeBoite.CLASS, boite.getTypeBoite());
+        assertEquals(3, boite.getAttributs().size());
+        // 2 constructeurs + 3 méthodes
+        assertEquals(5, boite.getMethodes().size());
+        assertNotNull(trouverMethode(boite.getMethodes(), "Exemple"));
+    }
+
+    // Les constructeurs de la boite sont bien des Constructeur
+    @Test
+    void testCreerBoiteContientDesConstructeurs() {
+        Boite boite = analyse.creerBoite(c);
+
+        int nbConstructeurs = 0;
+        for (Methode m : boite.getMethodes()) {
+            if (m instanceof Constructeur) {
+                nbConstructeurs++;
             }
         }
 
-        assertTrue(afficherTrouve);
-        assertTrue(calculerTrouve);
-        assertTrue(methodePriveeTrouvee);
+        assertEquals(2, nbConstructeurs);
+    }
+
+    // Test de la boite créée pour une interface
+    @Test
+    void testCreerBoiteInterface() {
+        Boite boite = analyse.creerBoite(TestInterface.class);
+
+        assertEquals("TestInterface", boite.getNom());
+        assertEquals(TypeBoite.INTERFACE, boite.getTypeBoite());
+        assertTrue(boite.getAttributs().isEmpty());
+        assertEquals(1, boite.getMethodes().size());
+        assertEquals("afficher", boite.getMethodes().get(0).getNom());
+    }
+
+    // Test de la boite créée pour un enum
+    @Test
+    void testCreerBoiteEnum() {
+        Boite boite = analyse.creerBoite(Couleur.class);
+
+        assertEquals(TypeBoite.ENUM, boite.getTypeBoite());
+    }
+
+    // Une boite de classe abstraite est abstraite
+    @Test
+    void testCreerBoiteAbstraite() {
+        assertTrue(analyse.creerBoite(FormeAbstraite.class).isAbstract());
+    }
+
+    // Une classe concrète, une interface et un enum ne sont pas des boites abstraites
+    @Test
+    void testCreerBoiteNonAbstraite() {
+        assertFalse(analyse.creerBoite(c).isAbstract());
+        assertFalse(analyse.creerBoite(TestInterface.class).isAbstract());
+        assertFalse(analyse.creerBoite(Couleur.class).isAbstract());
+    }
+
+    // Une méthode abstraite est marquée abstraite, pas une méthode concrète
+    @Test
+    void testRecupererMethodesDeclareesAbstraites() {
+        List<Methode> resultat = analyse.recupererMethodesDeclarees(FormeAbstraite.class);
+
+        assertTrue(trouverMethode(resultat, "dessiner").isAbstract());
+        assertFalse(trouverMethode(resultat, "decrire").isAbstract());
+    }
+
+    // Les méthodes et constructeurs d'Exemple ne sont pas abstraits
+    @Test
+    void testMethodesEtConstructeursNonAbstraits() {
+        for (Methode m : analyse.creerBoite(c).getMethodes()) {
+            assertFalse(m.isAbstract());
+        }
     }
 }
