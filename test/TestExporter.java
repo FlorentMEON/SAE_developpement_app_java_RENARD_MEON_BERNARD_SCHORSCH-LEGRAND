@@ -1,5 +1,6 @@
 import com.example.sae_java.*;
 import javafx.application.Application;
+import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
@@ -61,7 +62,8 @@ public class TestExporter extends Application {
 
         // exportateur
         ExportateurPNG exportateurPNG = new ExportateurPNG();
-        Button btn = new Button("Export en PNG");
+        Button btn = new Button("Exporter en PNG");
+        btn.setPrefSize(180, 50);
         btn.setOnAction(event -> {
             try {
                 exportateurPNG.fenetre(stage, vue);
@@ -69,9 +71,11 @@ public class TestExporter extends Application {
                 System.out.println(e.getMessage());
             }
         });
+        btn.setStyle("-fx-font-size: 18px");
 
         // Barre menu du haut
         HBox menuHaut = new HBox();
+        menuHaut.setPadding(new Insets(10));
         menuHaut.getChildren().add(btn);
 
         // Interface globale
@@ -79,7 +83,7 @@ public class TestExporter extends Application {
         bp.setTop(menuHaut);
         bp.setCenter(vue);
 
-        stage.setScene(new Scene(bp, 700, 700));
+        stage.setScene(new Scene(bp, 1100, 720));
         stage.show();
     }
 }

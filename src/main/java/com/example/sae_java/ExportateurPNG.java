@@ -10,6 +10,7 @@ import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.util.Locale;
 
 /**
  * Classe ExportateurPNG qui permet d'exporter le diagramme en png
@@ -46,6 +47,8 @@ public class ExportateurPNG {
 
         // Si l'utilisateur appuyer sur annuler ou ferme la fenêtre file vaut null
         if(file != null){
+            // On rajoute .png à la fin s'il n'y est pas
+            if(!file.getName().toLowerCase().endsWith(".png")) file = new File(file.getAbsolutePath() + ".png");
             exporter(diagramme, file);
         }
     }
