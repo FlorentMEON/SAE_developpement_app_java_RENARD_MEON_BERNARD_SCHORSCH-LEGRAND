@@ -2,6 +2,6 @@ Les fonctionnalités réalisées pendant cette itération et par qui :
 Camile : position par défaut des classes importées et éviter la superposition. Il a crée des méthodes pour afficher la composition de la classe.
 Florent : VueRelation, flèches par relation entre les classes
 Aaron : Exporter en PNG, pouvoir exporter le diagramme en PNG
-Maxime : Importer, importateur package et importateur class
+Maxime : Importer, importateur package et importateur class. Il a commencé la détection des relations et il continuera cette fonctionnalité à l'itération 3.
 
 On a donc avancé sur les UC "exporter le diagramme", "importer les classes ou un package" et "analyse"
