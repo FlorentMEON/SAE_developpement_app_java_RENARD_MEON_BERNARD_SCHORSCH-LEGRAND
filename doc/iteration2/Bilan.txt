@@ -11,6 +11,6 @@ Positions par défaut des classes importées
 Les flèches entre les relations
 
 Pour tester l'exportation PNG, il faut lancer "LauncherTestExporter" puis vous pourrez exporter une image PNG du diagramme présent sur l'interface.
-L'analyse a avancé avec la détection de relations.
+L'analyse a avancé avec la détection des relations et on les tests seront effectués à l'itération 3.
 Pour l'affichage de la composition des classes ça a été testé par l'affichage des classes au sein des différents testes.
 On a remplacé vueClasse qui était une Pane par un FlowPane ce qui permet d'agencer plus proprement les classes et ça permettra de faire dans le futur le déplacement des classes.
