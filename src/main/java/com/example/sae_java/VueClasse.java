@@ -3,15 +3,19 @@ package com.example.sae_java;
 import javafx.geometry.Insets;
 import javafx.scene.layout.FlowPane;
 
-public class VueClasse extends FlowPane implements Observateur{
+/**
+ * Classe VueClasse qui permet d'afficher les classes du modèle
+ */
+public class VueClasse extends FlowPane implements Observateur {
     
     private static final int MARGE = 10;
+    private static final int LONGUEUR = 800;
     
     public VueClasse() {
         setHgap(MARGE);
         setVgap(MARGE);
         setPadding(new Insets(MARGE));
-        setPrefWrapLength(800); // largeur à partir de laquelle on passe à la ligne
+        setPrefWrapLength(LONGUEUR);
     }
     
     @Override
