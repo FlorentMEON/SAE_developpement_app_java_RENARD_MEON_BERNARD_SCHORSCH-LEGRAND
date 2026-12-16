@@ -22,8 +22,18 @@ public class Diagramme {
         this.relations = new ArrayList<Relation>();
         this.observateurs = new ArrayList<Observateur>();
     }
-
+    
+    /**
+     * Ajoute la boîte b au diagramme
+     * @param b , boite à ajouter
+     * @throws AlreadyExistsException si la boite est une classe déjà présente dans le diagramme
+     */
     public void addBoite(Boite b) {
+        for (Boite boite : this.boites){
+            if (boite.getNom().equals(b.getNom())){
+                throw new AlreadyExistsException("La classe : " + b.getNom() + " existe déjà");
+            }
+        }
         this.boites.add(b);
         this.notifierObservateurs();
     }
