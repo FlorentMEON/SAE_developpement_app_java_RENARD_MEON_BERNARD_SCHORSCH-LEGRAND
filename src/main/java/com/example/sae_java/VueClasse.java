@@ -46,6 +46,7 @@ public class VueClasse extends Pane implements Observateur {
 
             // On ajoute la boite à la vue
             getChildren().add(boite);
+            getChildren().add(new AfficherFleche(diag));
         }
     }
 

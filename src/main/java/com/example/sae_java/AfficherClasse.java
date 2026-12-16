@@ -44,7 +44,7 @@ public class AfficherClasse extends VBox {
                 label.setFont(Font.font("Verdana", FontPosture.ITALIC, 11));
             }
 
-            attributs.getChildren().add(label);
+            methodes.getChildren().add(label);   // et non attributs
         }
 
         getChildren().addAll(titre, attributs, methodes);
@@ -81,26 +81,5 @@ public class AfficherClasse extends VBox {
     public void supprimerMethode(int index) {
         methodes.getChildren().remove(index);
     }
-    public double getHauteur() {
 
-        Bounds a = attributs.getBoundsInParent();
-        Bounds m = methodes.getBoundsInParent();
-        if (a.getHeight() < m.getHeight()) {
-            return m.getHeight();
-        }else
-        {
-            return a.getHeight();
-        }
-    }
-    public double getLongueur() {
-
-        Bounds a = attributs.getBoundsInParent();
-        Bounds m = methodes.getBoundsInParent();
-        if (a.getWidth() < m.getWidth()) {
-            return m.getWidth();
-        }else
-        {
-            return a.getWidth();
-        }
-    }
 }
