@@ -1,19 +1,18 @@
 RENARD Camile
 MEON Florent
 BERNARD Aaron
-SCHORSCH-LEGRAND Maxime 	
-
+SCHORSCH-LEGRAND Maxime
 
 Nous avons séparé les fonctionnalités.
 
-Camille a géré le modèle pour représenter nos données et utiliser le patron observateur/observer et le diagramme de classe.
-Maxime a géré notre analyseur qui sert à importer un fichier, graphe de scène, diagramme de séquence et les tests.
-Florent a géré l'affichage d'un objet de type boîte en VBox et le développement d'enum.
-Aaron a géré l'affichage de ces VBox dans un affichage global ainsi que la liaison au modèle grâce au patron observateur/observer ainsi que le test de l'affichage et une partie de la gestion du groupe.
+Camile a géré le modèle pour représenter nos données, le diagramme de classes et l'utilisation du patron Observateur (Observer).
+Maxime a géré notre analyseur, qui sert à importer un fichier de graphe de scène pour un diagramme de séquence, ainsi que les tests associés.
+Florent a géré l'affichage d'un objet de type boîte sous forme de VBox et le développement des énumérations (enum).
+Aaron a géré l'affichage de ces VBox dans un affichage global, la liaison au modèle grâce au patron Observateur (Observer), les tests d'affichage ainsi qu'une partie de la gestion du groupe.
 
-Actuellement, selon ce qui a été implémenté, la classe diagramme n'a pas de bug.
+Actuellement, selon ce qui a été implémenté, la classe diagramme ne présente pas de bug.
 
-Pour tester le visuel, il faut lancer LauncherTestVue qui lui va lancer TestVue.
-Nous avons remarqué que VueClasse a des superpositions, mais avons dit que nous réglerions ça avec l'ajout des coordonnées pour le déplacement des classes.
-Dans AfficherClasse, nous avons remarqué l'oubli de la gestion des static qui sera réglé au plus vite.
-Pour l'instant, l'analyseur n'est pas lié au reste du projet, mais ce sera fait pour les prochaines itérations.
+Pour tester le visuel, il faut lancer LauncherTestVue, qui va ensuite lancer TestVue.
+Nous avons remarqué que VueClasse présente des superpositions, mais nous avons convenu de régler cela avec l'ajout des coordonnées pour le déplacement des classes.
+Dans AfficherClasse, nous avons remarqué l'oubli de la gestion des éléments static, ce qui sera réglé au plus vite.
+Pour l'instant, l'analyseur n'est pas lié au reste du projet, mais cela sera fait lors des prochaines itérations.
