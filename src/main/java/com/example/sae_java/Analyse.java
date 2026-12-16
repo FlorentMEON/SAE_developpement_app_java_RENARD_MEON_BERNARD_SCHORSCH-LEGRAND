@@ -214,7 +214,7 @@ public class Analyse {
             // association : types des attributs
             Set<Class<?>> associes = new LinkedHashSet<>();
             for (Field f : c.getDeclaredFields()) {
-                ajouterTypes(f.getType(), associes);
+                associes.add(f.getType());
             }
             for (Class<?> cible : associes) {
                 ajouterRelation(relations, source, cible, TypeRelation.ASSOCIATION, boitesParNom);
@@ -223,9 +223,9 @@ public class Analyse {
             // dependance : types des paramètres et des retours des méthodes (sauf ceux déjà associés)
             Set<Class<?>> utilises = new LinkedHashSet<>();
             for (Method m : c.getDeclaredMethods()) {
-                ajouterTypes(m.getReturnType(), utilises);
-                for (Type p : m.getParameterTypes()) {
-                    ajouterTypes(p, utilises);
+                utilises.add(m.getReturnType());
+                for (Class<?> p : m.getParameterTypes()) {
+                    utilises.add(p);
                 }
             }
             utilises.removeAll(associes);
@@ -237,7 +237,6 @@ public class Analyse {
 
         return relations;
     }
-
     /**
      * ajoute une relation si une boite existe pour la classe cible.
      *
@@ -271,26 +270,4 @@ public class Analyse {
         return new Relation(source, cible, type);
     }
 
-    /**
-     * ajoute la classe d'un type, et celles de ses paramètres
-     *
-     * @param type     type à analyser
-     * @param resultat ensemble à compléter
-     */
-    private void ajouterTypes(Type type, Set<Class<?>> resultat) {
-        if (type instanceof Class) {
-            Class<?> cl = (Class<?>) type;
-            if (cl.isArray()) {
-                resultat.add(cl.getComponentType());
-            } else {
-                resultat.add(cl);
-            }
-        } else if (type instanceof ParameterizedType) {
-            ParameterizedType pt = (ParameterizedType) type;
-            resultat.add((Class<?>) pt.getRawType());
-            for (Type argument : pt.getActualTypeArguments()) {
-                ajouterTypes(argument, resultat);
-            }
-        }
-    }
 }
