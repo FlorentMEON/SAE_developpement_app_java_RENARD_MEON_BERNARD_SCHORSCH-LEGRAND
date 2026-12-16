@@ -1,8 +1,7 @@
 package com.example.sae_java;
 
 import java.lang.reflect.*;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 public class Analyse {
 
@@ -176,5 +175,122 @@ public class Analyse {
             return TypeBoite.ENUM;
         }
         return TypeBoite.CLASS;
+    }
+
+    /**
+     * trouve les relations entre les classes importées
+     *
+     * @param classes classes importées
+     * @param boites  boites du diagramme
+     * @return liste des Relation trouvées
+     */
+    public List<Relation> recupererRelations(List<Class<?>> classes, List<Boite> boites) {
+        Map<String, Boite> boitesParNom = new HashMap<>();
+        for (Boite b : boites) {
+            boitesParNom.put(b.getNom(), b);
+        }
+        List<Relation> relations = new ArrayList<>();
+
+        for (Class<?> c : classes) {
+            Boite source = boitesParNom.get(c.getName());
+            if (source == null) {
+                continue;
+            }
+
+            // heritage : classe mère
+            ajouterRelation(relations, source, c.getSuperclass(), TypeRelation.HERITAGE, boitesParNom);
+
+            // interfaces : implémentation pour une classe, héritage pour une interface
+            TypeRelation typeInterface;
+            if (c.isInterface()) {
+                typeInterface = TypeRelation.HERITAGE;
+            } else {
+                typeInterface = TypeRelation.IMPLEMENTATION;
+            }
+            for (Class<?> i : c.getInterfaces()) {
+                ajouterRelation(relations, source, i, typeInterface, boitesParNom);
+            }
+
+            // association : types des attributs
+            Set<Class<?>> associes = new LinkedHashSet<>();
+            for (Field f : c.getDeclaredFields()) {
+                ajouterTypes(f.getType(), associes);
+            }
+            for (Class<?> cible : associes) {
+                ajouterRelation(relations, source, cible, TypeRelation.ASSOCIATION, boitesParNom);
+            }
+
+            // dependance : types des paramètres et des retours des méthodes (sauf ceux déjà associés)
+            Set<Class<?>> utilises = new LinkedHashSet<>();
+            for (Method m : c.getDeclaredMethods()) {
+                ajouterTypes(m.getReturnType(), utilises);
+                for (Type p : m.getParameterTypes()) {
+                    ajouterTypes(p, utilises);
+                }
+            }
+            utilises.removeAll(associes);
+            utilises.remove(c);
+            for (Class<?> cible : utilises) {
+                ajouterRelation(relations, source, cible, TypeRelation.DEPENDANCE, boitesParNom);
+            }
+        }
+
+        return relations;
+    }
+
+    /**
+     * ajoute une relation si une boite existe pour la classe cible.
+     *
+     * @param relations    liste à compléter
+     * @param source       boite d'origine de la relation
+     * @param cible        classe visée
+     * @param type         type de la relation
+     * @param boitesParNom boites du diagramme trier par nom
+     */
+    private void ajouterRelation(List<Relation> relations, Boite source, Class<?> cible, TypeRelation type,
+                                 Map<String, Boite> boitesParNom) {
+        if (cible == null) {
+            return;
+        }
+
+        Boite boiteCible = boitesParNom.get(cible.getName());
+        if (boiteCible != null) {
+            relations.add(creerRelation(source, boiteCible, type));
+        }
+    }
+
+    /**
+     * creer une relation.
+     *
+     * @param source boite d'origine
+     * @param cible  boite visée
+     * @param type   type de la relation
+     * @return la Relation correspondante
+     */
+    private Relation creerRelation(Boite source, Boite cible, TypeRelation type) {
+        return new Relation(source, cible, type);
+    }
+
+    /**
+     * ajoute la classe d'un type, et celles de ses paramètres
+     *
+     * @param type     type à analyser
+     * @param resultat ensemble à compléter
+     */
+    private void ajouterTypes(Type type, Set<Class<?>> resultat) {
+        if (type instanceof Class) {
+            Class<?> cl = (Class<?>) type;
+            if (cl.isArray()) {
+                resultat.add(cl.getComponentType());
+            } else {
+                resultat.add(cl);
+            }
+        } else if (type instanceof ParameterizedType) {
+            ParameterizedType pt = (ParameterizedType) type;
+            resultat.add((Class<?>) pt.getRawType());
+            for (Type argument : pt.getActualTypeArguments()) {
+                ajouterTypes(argument, resultat);
+            }
+        }
     }
 }
