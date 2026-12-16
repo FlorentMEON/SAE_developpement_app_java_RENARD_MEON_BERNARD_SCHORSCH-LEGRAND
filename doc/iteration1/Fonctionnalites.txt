@@ -1,8 +1,8 @@
-nous avons séparer les fonctionnalité 
+Nous avons séparé les fonctionnalités :
 
-Camile a gérer le modèle pour representer nos donnes et utiliser le patron observateur/observer et le diagramme de classe
-Maxime a gérer notre analyseur qui sert a importer un fichier graphe de scene diagramme de sequence et les test
-Florent a gérer l'affichage d'un objet de type boite en vbox et le developement d'enum
-Aaron a gérer l'affichage de c'est vbox dans un affichage global ainsi que la liaison au modèle grace au patron observateur/observer ainsi que le test de l'affichage et une partie de la gestion du groupe
+- Camile a géré le modèle pour représenter nos données, le diagramme de classes et l'utilisation du patron Observateur (Observer).
+- Maxime a géré notre analyseur, qui sert à importer un fichier de graphe de scène pour un diagramme de séquence, ainsi que les tests associés.
+- Florent a géré l'affichage d'un objet de type boîte sous forme de VBox et le développement des énumérations (enum).
+- Aaron a géré l'affichage de ces VBox dans une vue globale, la liaison au modèle grâce au patron Observateur (Observer), les tests d'affichage ainsi qu'une partie de la gestion du groupe.
 
-donc pendant que Maxime avance sur le uc importer un diagramme le reste du groupe avance sur le uc éditer le diagramme 
+Ainsi, pendant que Maxime avance sur le cas d'utilisation (UC) "importer un diagramme", le reste du groupe avance sur le UC "éditer le diagramme".
