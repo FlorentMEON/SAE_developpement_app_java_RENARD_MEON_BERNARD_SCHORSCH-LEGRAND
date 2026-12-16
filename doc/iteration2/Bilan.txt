@@ -1,0 +1,16 @@
+RENARD Camile
+MEON Florent
+BERNARD Aaron
+SCHORSCH-LEGRAND Maxime
+
+Pour voir les fonctionnalités de cette itération vous pouvez les retrouver dans "Fonctionnalites.txt".
+
+On a validé pour cette itération :
+Exportateur PNG
+Positions par défaut des classes importées
+Les flèches entre les relations
+
+Pour tester l'exportation PNG, il faut lancer "LauncherTestExporter" puis vous pourrez exporter une image PNG du diagramme présent sur l'interface.
+L'analyse a avancé avec la détection de relations.
+Pour l'affichage de la composition des classes ça a été testé par l'affichage des classes au sein des différents testes.
+On a remplacé vueClasse qui était une Pane par un FlowPane ce qui permet d'agencer plus proprement les classes et ça permettra de faire dans le futur le déplacement des classes.
