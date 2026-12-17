@@ -170,4 +170,15 @@ public class Diagramme {
         }
         return res;
     }
+    
+    /**
+     * Altèrne la visibilité de l'élement elt, notifie les observateurs et renvoi l'état
+     * @param elt , élément à rendre visible ou non
+     * @return état de l'élément
+     */
+    public boolean switchVisibleElement(Affichable elt){
+        elt.switchAffichage();
+        notifierObservateurs();
+        return elt.isVisible();
+    }
 }

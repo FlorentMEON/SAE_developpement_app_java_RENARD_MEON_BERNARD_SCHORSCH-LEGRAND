@@ -1,6 +1,6 @@
 package com.example.sae_java;
 
-public class Relation{
+public class Relation extends Affichable{
     /**
      * Boîte de laquelle part la flèche
      */
