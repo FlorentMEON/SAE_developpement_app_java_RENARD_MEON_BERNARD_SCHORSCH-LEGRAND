@@ -37,6 +37,11 @@ public class Methode extends Membre{
     }
     
     public void addParametre(Parametre p){
+        for (Parametre parametre : this.parametres){
+            if (parametre.getNom().equals(p.getNom())){
+                throw new AlreadyExistsException("Le paramètre : " + p.getNom() + " existe déjà dans cette méthode");
+            }
+        }
         this.parametres.add(p);
     }
     
