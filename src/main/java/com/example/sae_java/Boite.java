@@ -48,9 +48,11 @@ public class Boite extends Affichable{
     }
     
     public void addMethodes(Methode m){
+        String nomMethode = m.getNom();
+        String listParamMethode = m.getListParam();
         for (Methode methode : this.methodes){
-            if (methode.getNom().equals(m.getNom())){
-                throw new AlreadyExistsException("La méthode : " + m.getNom() + " existe déjà dans cette boîte");
+            if (methode.getNom().equals(nomMethode) && methode.getListParam().equals(listParamMethode)){
+                throw new AlreadyExistsException("La méthode : " + nomMethode + " avec les paramètres : " + listParamMethode + " existe déjà dans cette boîte");
             }
         }
         this.methodes.add(m);

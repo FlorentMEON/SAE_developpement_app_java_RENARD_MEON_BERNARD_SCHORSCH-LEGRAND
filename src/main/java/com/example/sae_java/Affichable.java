@@ -7,7 +7,7 @@ public abstract class Affichable{
     /**
      * Attribut exprimant la visibilité d'un élément sur le diagramme
      */
-    private boolean isVisible;
+    private boolean isVisible = true;
     
     /**
      * altèrne l'attribut isVisible et le renvoi
