@@ -5,7 +5,7 @@ import java.util.ArrayList;
 /**
 Classe représentant les différentes boites pouvant apparaître dans le diagramme
  */
-public class Boite{
+public class Boite extends Affichable{
     /**
     nom de la boite
      */

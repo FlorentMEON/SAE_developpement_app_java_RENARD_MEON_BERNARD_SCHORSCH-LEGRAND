@@ -3,7 +3,7 @@ package com.example.sae_java;
 /**
  * Classe representant ce qui peu être contenu dans une boîte
  */
-public abstract class Membre{
+public abstract class Membre extends Affichable{
     /**
      * nom du membre
      */
