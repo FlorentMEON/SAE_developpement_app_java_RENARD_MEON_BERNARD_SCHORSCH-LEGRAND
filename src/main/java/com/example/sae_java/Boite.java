@@ -48,6 +48,11 @@ public class Boite{
     }
     
     public void addMethodes(Methode m){
+        for (Methode methode : this.methodes){
+            if (methode.getNom().equals(m.getNom())){
+                throw new AlreadyExistsException("La méthode : " + m.getNom() + " existe déjà dans cette boîte");
+            }
+        }
         this.methodes.add(m);
     }
     
@@ -56,6 +61,11 @@ public class Boite{
     }
     
     public void addAttributs(Attribut a){
+        for (Attribut attribut : this.attributs){
+            if (attribut.getNom().equals(a.getNom())){
+                throw new AlreadyExistsException("L'attribut : " + a.getNom() + " existe déjà dans cette boîte");
+            }
+        }
         this.attributs.add(a);
     }
     
