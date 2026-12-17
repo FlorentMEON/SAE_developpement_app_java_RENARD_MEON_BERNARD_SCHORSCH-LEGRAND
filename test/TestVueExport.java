@@ -7,10 +7,18 @@ import javafx.stage.Stage;
 public class TestVueExport extends Application {
     @Override
     public void start(Stage stage) {
-        // L'écran d'export tel que dans la maquette, sans appel aux exports pour le moment
-        VueExport vue = new VueExport();
+        // Un petit diagramme à exporter
+        Diagramme diag = new Diagramme();
+        Boite personne = new Boite("Personne", TypeBoite.CLASS, false);
+        personne.addAttributs(new Attribut("nom", Visibilite.PRIVATE, false, "String"));
+        diag.addBoite(personne);
 
-        stage.setScene(new Scene(vue, 900, 700));
-        stage.show();
+        VueClasse vueClasse = new VueClasse();
+        vueClasse.actualiser(diag);
+
+        // L'écran d'export reçoit le stage et le diagramme
+        VueExport vue = new VueExport(stage, vueClasse);
+
+        stage.setScene(new Scene(vue, 900, 700));        stage.show();
     }
 }

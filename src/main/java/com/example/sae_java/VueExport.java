@@ -8,12 +8,18 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.TextAlignment;
+import javafx.stage.Stage;
+
+import java.io.IOException;
 
 /**
  * Classe VueExport qui affiche l'écran de choix du type d'export :
  * les boutons à gauche et la zone d'image de rendu à droite
  */
 public class VueExport extends BorderPane {
+    private final Stage stage;
+    private final VueClasse diagramme;
+    private final ExportateurPNG exportateurPNG = new ExportateurPNG();
 
     private static final double LARGEUR_BOUTON = 240;
     private static final double HAUTEUR_BOUTON = 120;
@@ -30,7 +36,9 @@ public class VueExport extends BorderPane {
      * Constructeur
      * Construit l'écran : titre en haut, boutons à gauche, zone de rendu à droite
      */
-    public VueExport() {
+    public VueExport(Stage stage, VueClasse d) {
+        this.stage = stage;
+        this.diagramme = d;
         // Titre
         Label titre = new Label("Choisir votre type d'export :");
         titre.setStyle("-fx-font-size: 18px;");
@@ -48,7 +56,12 @@ public class VueExport extends BorderPane {
         BorderPane.setMargin(zoneRendu, new Insets(0, 0, 0, 40));
 
         setPadding(new Insets(20));
+
+        // Actions des boutons
+        image.setOnAction(event -> exporterImage());
     }
+
+
 
     /**
      * Crée un bouton de la taille de ceux de la maquette, avec le texte centré
@@ -58,6 +71,7 @@ public class VueExport extends BorderPane {
      */
     private Button creerBouton(String texte) {
         Button bouton = new Button(texte);
+
         bouton.setPrefSize(LARGEUR_BOUTON, HAUTEUR_BOUTON);
         bouton.setTextAlignment(TextAlignment.CENTER);
         bouton.setStyle("-fx-font-size: 16px;");
@@ -82,5 +96,16 @@ public class VueExport extends BorderPane {
 
     public StackPane getZoneRendu() {
         return zoneRendu;
+    }
+
+    /**
+     * Ouvre la fenêtre d'enregistrement et exporte le diagramme en PNG
+     */
+    private void exporterImage() {
+        try {
+            exportateurPNG.fenetre(stage, diagramme);
+        } catch (IOException e) {
+            System.out.println(e.getMessage());
+        }
     }
 }

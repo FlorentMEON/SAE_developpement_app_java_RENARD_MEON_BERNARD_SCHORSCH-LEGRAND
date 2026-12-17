@@ -64,10 +64,10 @@ public class TestFleche extends Application {
         Pane pane = new Pane();
         pane.getChildren().add(new AfficherFleche(diag)); // en premier : les flèches passent derrière les boites
         placer(pane, animal, 300, 20);
-        placer(pane, nageur, 570, 250);
+        placer(pane, nageur, 570, 400);
         placer(pane, chien, 300, 250);
         placer(pane, maitre, 30, 250);
-        placer(pane, os, 300, 480);
+        placer(pane, os, 150, 450);
 
         stage.setScene(new Scene(pane, 760, 620));
         stage.show();
